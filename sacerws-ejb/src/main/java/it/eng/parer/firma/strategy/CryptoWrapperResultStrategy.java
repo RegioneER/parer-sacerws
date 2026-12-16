@@ -87,7 +87,7 @@ public class CryptoWrapperResultStrategy
 
         Map<BigDecimal, VFBusta> buste = new HashMap<>();
 
-        riorganizzaGerarchiaFirme(result);
+        reorganizeSignatureHierarchy(result);
 
         // Firme
         for (CryptoAroFirmaComp aroFirmaComp : result.getAroFirmaComps()) {
@@ -132,9 +132,9 @@ public class CryptoWrapperResultStrategy
      *
      * @param resultCrypto risultato della verifica del ws crypto
      */
-    private void riorganizzaGerarchiaFirme(CryptoAroCompDoc resultCrypto) {
+    private void reorganizeSignatureHierarchy(CryptoAroCompDoc resultCrypto) {
         // Filtro le firme dagli eventuali doppioni in caso di controfirme
-        resultCrypto.setAroFirmaComps(normalizzaFirmeConControfirme(resultCrypto));
+        resultCrypto.setAroFirmaComps(removeDuplicatedCounterSignatures(resultCrypto));
     }
 
     /**
@@ -145,7 +145,8 @@ public class CryptoWrapperResultStrategy
      *
      * @return lista delle firme modificata
      */
-    private List<CryptoAroFirmaComp> normalizzaFirmeConControfirme(CryptoAroCompDoc resultCrypto) {
+    private List<CryptoAroFirmaComp> removeDuplicatedCounterSignatures(
+            CryptoAroCompDoc resultCrypto) {
         List<CryptoAroFirmaComp> firmeEsitoCrypto = resultCrypto.getAroFirmaComps();
 
         // Cortocircuito 1, se non ho firme non avanzo con la logica

@@ -16,11 +16,11 @@ package it.eng.parer.firma.ejb;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import javax.ejb.EJB;
@@ -376,8 +376,8 @@ public class FirmeFormatiVers {
         StringBuilder formatoRapprEsteso = new StringBuilder();
         StringBuilder formatoRappr = new StringBuilder();
         StringBuilder listaFormatiMimeTypeTika = new StringBuilder();
-        HashMap<Integer, String> formatoRapprBuilder = new HashMap<>();
-        HashMap<Integer, String> builderMessaggio = new HashMap<>();
+        TreeMap<Integer, String> formatoRapprBuilder = new TreeMap<>();
+        TreeMap<Integer, String> builderMessaggio = new TreeMap<>();
         String appendEsitoNeg = "";
         // Cerco il formato file versato (ad es DOC.P7M.P7M o .TSR)
         DecFormatoFileDoc formatoVersato = controlliPerFirme
@@ -512,10 +512,11 @@ public class FirmeFormatiVers {
             formatoRappr.append(nthFormat);
             formatoRapprEsteso.append(nthFormat);
             listaFormatiMimeTypeTika.append(builderMessaggio.get(0));
-            for (int i = formatoRapprBuilder.size() - 1; i > 0; i--) {
-                nthFormat = formatoRapprBuilder.get(i);
+            // le chiavi (pgBusta) possono non essere contigue: si itera sulle chiavi effettive
+            for (Integer idx : formatoRapprBuilder.descendingMap().headMap(0, false).keySet()) {
+                nthFormat = formatoRapprBuilder.get(idx);
                 formatoRapprEsteso.append(nthFormat);
-                listaFormatiMimeTypeTika.append(builderMessaggio.get(i));
+                listaFormatiMimeTypeTika.append(builderMessaggio.get(idx));
                 if (formatoRappr.indexOf(nthFormat) == -1) {
                     formatoRappr.append(nthFormat);
                 }
@@ -554,10 +555,11 @@ public class FirmeFormatiVers {
             formatoRappr.append(nthFormat);
             formatoRapprEsteso.append(nthFormat);
             listaFormatiMimeTypeTika.append(builderMessaggio.get(0));
-            for (int i = formatoRapprBuilder.size() - 1; i > 0; i--) {
-                nthFormat = formatoRapprBuilder.get(i);
+            // le chiavi (pgBusta) possono non essere contigue: si itera sulle chiavi effettive
+            for (Integer idx : formatoRapprBuilder.descendingMap().headMap(0, false).keySet()) {
+                nthFormat = formatoRapprBuilder.get(idx);
                 formatoRapprEsteso.append(nthFormat);
-                listaFormatiMimeTypeTika.append(builderMessaggio.get(i));
+                listaFormatiMimeTypeTika.append(builderMessaggio.get(idx));
                 if (formatoRappr.indexOf(nthFormat) == -1) {
                     formatoRappr.append(nthFormat);
                 }
