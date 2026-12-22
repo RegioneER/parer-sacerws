@@ -34,6 +34,8 @@ public class ParametroApplDB {
     public static final String VERIFICA_PARTIZIONI = "VERIFICA_PARTIZIONI";
     public static final String FMT_UNKNOWN = "FMT_UNKNOWN";
     public static final String SERVER_NAME_SYSTEM_PROPERTY = "SERVER_NAME_SYSTEM_PROPERTY";
+    // Outbox Pattern: broker utilizzato dal producer della coda Elenchi da elaborare (JMS|KAFKA)
+    public static final String PRODUCER_BROKER_TYPE_ELENCHI_DA_ELAB = "PRODUCER_BROKER_TYPE_ELENCHI_DA_ELAB";
     //
     public static final String PATH_MM_IN = "PATH_MM_IN_";
     public static final String PATH_MM_OUT = "PATH_MM_OUT_";

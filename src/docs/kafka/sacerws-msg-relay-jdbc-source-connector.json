@@ -1,0 +1,55 @@
+{
+    "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
+    "name": "sacerws-msg-relay-jdbc-source-connector",
+
+    "connection.url": "jdbc:oracle:thin:@parerfe-scan.ente.regione.emr.it/SVC_PARER_ADM.ente.regione.emr.it",
+    "connection.user": "<UTENTE_CONNECTOR_SACERWS>",
+    "connection.password": "",
+
+    "tasks.max": "1",
+
+    "table.types": "TABLE",
+    "table.whitelist": "VRS_OUTBOX_EVENT",
+
+    "mode": "timestamp+incrementing",
+    "timestamp.column.name": "CREATED_AT",
+    "incrementing.column.name": "ID_INCREMENT",
+    "timestamp.delay.interval.ms": "15000",
+    "db.timezone": "UTC",
+    "numeric.mapping": "best_fit",
+
+    "poll.interval.ms": "5000",
+    "batch.max.rows": "500",
+
+    "transforms": "SetKey,ExtractKey,ReplaceField,ExtractTopic,ChangeTopicCase,AddPrefix",
+
+    "transforms.SetKey.type": "org.apache.kafka.connect.transforms.ValueToKey",
+    "transforms.SetKey.fields": "AGGREGATEID",
+
+    "transforms.ExtractKey.type": "org.apache.kafka.connect.transforms.ExtractField$Key",
+    "transforms.ExtractKey.field": "AGGREGATEID",
+
+    "transforms.ReplaceField.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.ReplaceField.exclude": "PROCESSED,PROCESSED_AT,ID_INCREMENT",
+
+    "transforms.ExtractTopic.type": "io.aiven.kafka.connect.transforms.ExtractTopic$Value",
+    "transforms.ExtractTopic.field.name": "AGGREGATETYPE",
+
+    "transforms.ChangeTopicCase.type": "com.github.jcustenborder.kafka.connect.transform.common.ChangeTopicCase",
+    "transforms.ChangeTopicCase.from": "UPPER_UNDERSCORE",
+    "transforms.ChangeTopicCase.to": "LOWER_UNDERSCORE",
+
+    "transforms.AddPrefix.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.AddPrefix.regex": ".*",
+    "transforms.AddPrefix.replacement": "parer-prod.sacerws.$0.raw",
+
+    "topic.creation.default.partitions": "8",
+    "topic.creation.default.replication.factor": "2",
+    "topic.creation.default.retention.ms": "259200000",
+
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry-svc:8081",
+    "value.converter.schemas.enable": "true",
+
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter"
+}

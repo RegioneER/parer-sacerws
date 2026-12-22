@@ -81,6 +81,26 @@ public class ConfigurationHelper {
     }
 
     /**
+     * Come {@link #getValoreParamApplicByApplic(String)} ma, se il parametro non è definito o non è
+     * valorizzato, restituisce {@code null} senza sollevare eccezioni (e quindi senza marcare la
+     * transazione corrente per il rollback).
+     *
+     * @param nmParamApplic codice del parametro
+     *
+     * @return valore del parametro filtrato per tipologia <em>APPLIC</em> oppure {@code null}
+     */
+    public String getValoreParamApplicByApplicIfPresent(String nmParamApplic) {
+        List<String> result = entityManager.createQuery(
+                "SELECT getvalParam.dsValoreParamApplic FROM AplParamApplic paramApplic, AplVGetvalParamByApl getvalParam "
+                        + "WHERE paramApplic.nmParamApplic = :nmParamApplic "
+                        + "AND getvalParam.nmParamApplic = paramApplic.nmParamApplic "
+                        + "AND paramApplic.flAppartApplic = :flAppart",
+                String.class).setParameter("nmParamApplic", nmParamApplic)
+                .setParameter("flAppart", "1").getResultList();
+        return result.isEmpty() ? null : result.get(0);
+    }
+
+    /**
      * Ottieni il valore del parametro indicato dal codice in input. Il valore viene ottenuto
      * filtrando per tipologia <em>STRUT</em> {@link TipoAplVGetValAppart#STRUT}
      *

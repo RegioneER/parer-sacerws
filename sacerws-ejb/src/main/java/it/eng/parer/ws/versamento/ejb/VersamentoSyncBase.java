@@ -557,9 +557,9 @@ public abstract class VersamentoSyncBase {
                             .convert(versamento.getStrutturaComponenti().getDataVersamento())
                             .getTime());
 
-                    tmpRispostaControlli = jmsProducerUtilEjb.manageMessageGroupingInFormatoJson(
-                            connectionFactory, queue, pl, "CodaElenchiDaElab",
-                            String.valueOf(pl.getIdStrut()));
+                    tmpRispostaControlli = jmsProducerUtilEjb
+                            .manageMessageGroupingCodaElenchiDaElab(connectionFactory, queue, pl,
+                                    "CodaElenchiDaElab", String.valueOf(pl.getIdStrut()));
                     if (tmpRispostaControlli.getCodErr() != null) {
                         rispostaWs.setSeverity(IRispostaWS.SeverityEnum.ERROR);
                         rispostaWs.setEsitoWsErrBundle(MessaggiWSBundle.ERR_666P,

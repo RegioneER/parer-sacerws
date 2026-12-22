@@ -876,9 +876,9 @@ public class SalvataggioUpdVersamento {
                         .getIntestazione().getChiave().getAnno());
                 pl.setDtCreazione(versamento.getStrutturaUpdVers().getDataVersamento().getTime());
 
-                tmpRispostaControlli = jmsProducerUtilEjb.manageMessageGroupingInFormatoJson(
-                        connectionFactory, queue, pl, "CodaElenchiDaElab",
-                        String.valueOf(pl.getIdStrut()));
+                tmpRispostaControlli = jmsProducerUtilEjb
+                        .manageMessageGroupingCodaElenchiDaElab(connectionFactory, queue, pl,
+                                "CodaElenchiDaElab", String.valueOf(pl.getIdStrut()));
                 if (!tmpRispostaControlli.isrBoolean()) {
                     context.setRollbackOnly();
                     rispostaWs.setSeverity(IRispostaWS.SeverityEnum.ERROR);
